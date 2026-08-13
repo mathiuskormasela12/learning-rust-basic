@@ -2,17 +2,17 @@
 
 ## History
 1. Rust is a programming language was created by Graydon Hoare from Mozilla Research as personal project in 2006.
-2. Mozilla started to support this project in 2009 as experiment for their borwser engine called Servo and annouch it in 2010 officially.
-3. Rust released publicly in 2015
+2. Mozilla started to support this project in 2009 as experiment for their browser engine called Servo and announced it in 2010 officially.
+3. Rust was released publicly in 2015
 
 ## Benefits
-1. Memory Safety, one of main feature or Rust is safety memory processing
+1. Memory Safety, one of main feature of Rust is safety memory processing
 2. High Performance, Rust was designed to have very high performance. In some cases, Rust can reach almost as fast as C/C++
 3. Safety Concurrency, Rust has safety concurrency by default.
 4. Better Code Maintenance, Rust support clean and safety coding practice, that means Developer is forced to write good codes always.
 
 ## Rust Compiler
-When we want to run Rust codes, we have to build our codes into binary file using ``cargo build`` command and then we can run the binary or excutable file.
+When we want to run Rust codes, we have to build our codes into binary file using ``cargo build`` command and then we can run the binary or executable file.
 
 ## Rust Minimal Project
 1. src folder, this folder is filled by our Rust codes. We'll put our codes in this folder
