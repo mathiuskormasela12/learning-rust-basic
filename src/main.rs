@@ -6,7 +6,7 @@ fn main() {
 fn learning_slice() {
 	/* 
 		A. Slice
-	     Slice is a some portion of a data collection. Data collection is 
+	     Slice is a reference to some portion of a data collection. Data collection is 
 			 a data structure that can hold multiple values like array.
 			 With Slice, we can get a portion of data from array, 
 			 for example we have an array of numbers [1, 2, 3, 4, 5], we can
