@@ -137,3 +137,142 @@ fn value_matching() {
     }
   }
 }
+
+#[test]
+fn range_patterns() {
+  let value = 67;
+
+  match  value {
+    // You can use Range data type with Pattern Matching as well
+    75..=100 => {
+      println!("Great!");
+    }
+
+    50..=74 => {
+      println!("Good!");
+    }
+
+    25..=49 => {
+      println!("Not Bad!");
+    }
+
+    0..=24 => {
+      println!("Bad!");
+    }
+
+      /* if we don't want to use the other 
+      value, we can use the "_" operator 
+      instead to ignore the value, 
+      like this :
+       _ => {
+        println!("Invalid value {}", other);
+      } 
+    */
+    other => {
+      println!("Invalid value {}", other);
+    }
+  }
+}
+
+struct GeoPoint(f64, f64);
+
+#[test]
+fn tupple_struct_patern_matching() {
+  let geo: GeoPoint = GeoPoint(0.0, 12.0);
+
+  /* 
+    Pattern Matching with Tupple Struct
+  */
+  match geo {
+    GeoPoint(long, 11.0) => { // if the latitude is 11.0 then this block will be executed
+      println!("Longitude: {}", long);
+    }
+
+    GeoPoint(0.0, lat) => {  // if the longitude is 0.0 then this block will be executed
+      println!("Latitude: {}", lat);
+    }
+
+    GeoPoint(long, lat) => { // this block is like the else block in the if-statement
+      println!("Longitude: {}, Latitude: {}", long, lat);
+    }
+  }
+}
+
+struct Person {
+  first_name: String,
+  last_name: String,
+  age: u8
+}
+
+#[test]
+fn struct_pattern_matching() {
+  let kotori: Person = Person {
+    first_name: String::from("ことり"),
+    last_name: String::from("綾瀬"),
+    age: 20,
+  };
+
+  // This one patern matching with Struct to destructure the struct
+  match kotori {
+    // If this block, because we don't need the age property, we use the ".." operator to ignore the age property
+    Person {first_name, last_name, ..} => {
+      println!("{}{} が好きです！", last_name, first_name);
+    }
+  }
+}
+
+enum RainTree {
+  Kotori(String, bool),
+  Rika(String, bool),
+  Mio(String, bool),
+}
+
+#[test]
+fn test_ignoring_properties_with_enum() {
+  let mio: RainTree = RainTree::Mio(String::from("みおちゃん"), false);
+
+  match mio {
+    // For Enum, we can't use the ".." operator to ignore the properties, we use the "_" operator instead
+    RainTree::Kotori(name, _) => {
+      println!("{}が好きです！", name);
+    }
+    
+    RainTree::Rika(name, _) => {
+      println!("{}が本当に好きです！", name);
+    }
+
+    RainTree::Mio(name, _) => {
+      println!("{}を守りたいです！", name);
+    }
+  }
+}
+
+#[test]
+fn test_ignoring_properties_with_tupple_struct() {
+  let tokyo: GeoPoint = GeoPoint(139.767306, 35.681236);
+
+  match tokyo {
+     // For Tupple Struct, we can't use the ".." operator to ignore the properties, we use the "_" operator instead
+    GeoPoint(long, _) => {
+      println!("Tokyo Longitude: {}", long);
+    }
+  }
+}
+
+#[test]
+fn match_expression() {
+  let onna_no_ko: &str = "Rika";
+
+  // Match is an Expression like If, Loop or While, so we can use it to return a value
+  let sukinahito = match onna_no_ko {
+    "Kotori" => "好きかもね！",
+    "Mio" => {
+      "妹どうして見るよ！"
+    },
+    "Rika" => {
+      "絶対好きです!"
+    },
+    _ => "いないよ！"
+  };
+  println!("{}", sukinahito);
+}
